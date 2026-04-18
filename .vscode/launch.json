@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Launch server",
+      "runtimeExecutable": "C:/Program Files/nodejs/node.exe",
+      "program": "${workspaceFolder}/server.js",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Chrome only (server must already be running)",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Server + Chrome",
+      "configurations": [
+        "Launch server",
+        "Chrome only (server must already be running)"
+      ],
+      "stopAll": true
+    }
+  ]
+}
